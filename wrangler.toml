@@ -3,6 +3,6 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 assets = { directory = "public", binding = "ASSETS", run_worker_first = ["/"] }
 [[d1_databases]]
-binding = "DB"
+binding = "jaguar"
 database_name = "jaguar"
-database_id = "ใส่ database_id ของคุณ"
+database_id = "055d86ab-69c6-47a5-8911-84a13405be1b"
