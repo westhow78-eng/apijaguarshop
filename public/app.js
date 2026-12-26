@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),m=$('#m');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const safe=u=>/^https:\/\//.test(u)?esc(u):'';
-const TH={waiting:'รอชำระ',match:'ข้อมูลตรง รอร้านยืนยัน',review:'รอร้านตรวจเอง',paid:'ร้านยืนยันแล้ว',rejected:'ร้านปฏิเสธ'};
+const TH={waiting:'รอชำระ',expired:'หมดอายุ',match:'ข้อมูลตรง รอร้านยืนยัน',review:'รอร้านตรวจเอง',paid:'ร้านยืนยันแล้ว',rejected:'ร้านปฏิเสธ'};
 let S={},adm='';
 async function api(p,body){const r=await fetch('/api/'+p,{method:body?'POST':'GET',headers:{authorization:localStorage.t||'','x-admin':encodeURIComponent(adm)},body:body&&JSON.stringify(body)});
 const d=await r.json().catch(()=>{const t='เซิร์ฟเวอร์ยังไม่ทำงาน ต้องติดตั้งบน Cloudflare ตาม README';alert(t);throw t});if(!r.ok){alert(d.error);throw d}return d}
@@ -21,11 +21,12 @@ if(h.startsWith('shop-')){const {shop}=await api('shop/'+h.slice(5));
  $('#go').onclick=async()=>location.hash='pay-'+(await api('shop/'+h.slice(5),{amount:$('#a').value})).id;return}
 if(h.startsWith('pay-'))return pay(h.slice(4));
 if(h==='dash'||(!h&&!localStorage.t))return localStorage.t?dash():auth();
-m.innerHTML=`<img class="av" src="logo.webp" width="190" height="190" alt=""><h1 class="d3">${esc(S.brand||'JAGUAR SHOP')}</h1><h2>${esc(S.title||'รับเงินและคัดสลิปให้ร้านของคุณ')}</h2><p>${esc(S.text||'สร้าง QR ตามยอด และกันสลิปซ้ำ')}</p><a class="btn" href="#dash">${esc(S.cta||'เริ่มสร้างหน้าร้าน')}</a><div class="zone grid"><button data-z="0">⚙️ ตั้งค่าร้าน</button><button data-z="1">🔗 ลิงก์และ API</button><button data-z="2">🧾 ตรวจสลิป</button></div>`
+m.innerHTML=`<div class="hero"><img class="av" src="logo.webp" width="170" height="170" alt=""><h1 class="d3">${esc(S.brand||'JAGUAR SHOP')}</h1><h2>${esc(S.title||'API รับเงินและตรวจสลิปสำหรับร้านของคุณ')}</h2><p>${esc(S.text||'สร้าง QR ตามยอด ตรวจชื่อ ยอด วันที่ เวลา และกันสลิปซ้ำ')}</p><a class="btn" href="#dash">${esc(S.cta||'เริ่มสร้างหน้าร้าน')}</a></div>
+<div class="bento"><div class="box" data-z="0"><b>🏪</b>ตั้งค่าร้าน<br>ชื่อร้าน บัญชีรับเงิน ธนาคารหรือวอเล็ท</div><div class="box" data-z="1"><b>🔑</b>API Key<br>ใช้ได้ทั้งเว็บและบอท Discord</div><div class="box" data-z="2"><b>🧾</b>ตรวจสลิป<br>ชื่อ ยอด วันที่ เวลา และสลิปซ้ำ</div></div>`
 +(S.buttons||[]).map(b=>`<a class="btn" href="${safe(b.url)}">${esc(b.label)}</a>`).join('')
 +(S.banners||[]).map(b=>`<a href="${safe(b.url)}"><img src="${safe(b.image)}" alt=""></a>`).join('');
 m.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{tab=+b.dataset.z;location.hash='dash'})}
-let tab=0;
+let tab=0;const DOC=`1) สร้างรายการ + QR\nPOST URL/api/v1/orders\n{"amount":100,"ref":"รหัสของคุณ","unique":true}\n-> id, pay_amount, qr_image (data URL), qr_image_url, qr_payload\n\n2) ส่งผลอ่านสลิป (บอทอ่านสลิปเอง ส่ง QR+ข้อความ)\nPOST URL/api/v1/orders/ID/slip\n{"qr":"ข้อความจาก QR บนสลิป","text":"ข้อความ OCR"}\n-> status, checks{name,amount,time}\n\n3) เช็คสถานะ\nGET URL/api/v1/orders/ID\n\nstatus: waiting match review paid rejected expired\nmatch = ชื่อ ยอด เวลา ตรงทั้งหมด แต่ยังไม่ยืนยันว่าเงินเข้า`;
 function auth(){m.innerHTML='<h1>สมัครสมาชิก / เข้าสู่ระบบ</h1><p>สมัครแล้วตั้งค่าร้าน เพื่อรับ API Key</p><input id="u" placeholder="ชื่อผู้ใช้"><input id="p" type="password" placeholder="รหัสผ่าน 8 ตัวขึ้นไป"><button id="register">สมัครสมาชิก</button><button class="ghost" id="login">เข้าสู่ระบบ</button>';
 for(const k of ['login','register'])$('#'+k).onclick=async()=>{localStorage.t=(await api(k,{u:$('#u').value,p:$('#p').value})).token;dash()}}
 async function dash(){
@@ -33,14 +34,14 @@ let d;try{d=await api('me')}catch{localStorage.removeItem('t');return auth()}
 const s=d.shop||{};
 const sw=(id,t,on)=>`<label class="sw">${t}<input id="${id}" type="checkbox" role="switch" ${on?'checked':''}></label>`;
 const nx='<button data-go="1">ถัดไป ›</button>',bk='<button class="ghost" data-go="-1">‹ ย้อนกลับ</button>';
-m.innerHTML=`<div class="tabs">${['ตั้งค่าร้าน','ลิงก์และ API','สลิป'].map((t,n)=>`<button data-tab="${n}">${t}</button>`).join('')}</div>
+m.innerHTML=`<div class="tabs">${['ตั้งค่าร้าน','API','สลิป'].map((t,n)=>`<button data-tab="${n}">${t}</button>`).join('')}</div>
 <section data-t="0"><div class="box"><div class="steps"><span></span><span></span><span></span></div>
 <div data-s="0"><h2>1. หน้าร้าน</h2>${logo(s)}<input id="name" placeholder="ชื่อร้าน" value="${esc(s.name)}">รูปโปรไฟล์ร้าน<input id="lg" type="file" accept="image/*">${nx}</div>
 <div data-s="1"><h2>2. บัญชีรับเงิน</h2><input id="pp" placeholder="เลขพร้อมเพย์" value="${esc(s.pp)}"><input id="first" placeholder="ชื่อ" value="${esc(s.first)}"><input id="last" placeholder="นามสกุล" value="${esc(s.last)}">${bk}${nx}</div>
 <div data-s="2"><h2>3. ช่องทางรับเงิน</h2>${sw('bank','🏦 ธนาคาร',s.bank)}${sw('wallet','👛 วอเล็ท (ซองอั่งเปา)',s.wallet)}${bk}<button id="save">${d.shop?'บันทึก':'สร้างหน้าร้าน'}</button></div></div></section>
-<section data-t="1"><div class="box">`+(d.slug?`ลิงก์ร้าน<br><a href="#shop-${d.slug}">${location.origin}/#shop-${d.slug}</a><p>API Key<br><code>${d.apikey}</code></p>POST /api/v1/orders และ GET /api/v1/orders/ID (header x-api-key)`:'ตั้งค่าร้านให้เสร็จก่อน จึงจะได้ลิงก์และคีย์')+`</div></section>
+<section data-t="1"><div class="box">`+(d.slug?`ลิงก์ร้าน<br><a href="#shop-${d.slug}">${location.origin}/#shop-${d.slug}</a><p>API Key<br><code>${d.apikey}</code></p></p>ส่ง header <code>x-api-key</code> จากเซิร์ฟเวอร์หรือบอทของคุณ ห้ามใส่ในหน้าเว็บที่ลูกค้าเปิดดูได้<pre>${esc(DOC.replace(/URL/g,location.origin))}</pre>`:'ตั้งค่าร้านให้เสร็จก่อน จึงจะได้ลิงก์และคีย์')+`</div></section>
 <section data-t="2"><p>ดูว่าเงินเข้าจริงก่อนกดยืนยัน</p>`
-+(d.orders.map(o=>`<div class="box">${o.amount} บาท: ${TH[o.status]}<br>${o.slip.startsWith('data:')?`<img src="${esc(o.slip)}" width="200">`:`<a href="${safe(o.slip)}" target="_blank" rel="noopener">เปิดซองอั่งเปา</a>`}<br>${['match','review'].includes(o.status)?`<button data-id="${o.id}" data-ok="1">ยืนยัน</button><button class="ghost" data-id="${o.id}">ปฏิเสธ</button>`:''}</div>`).join('')||'<div class="box">ยังไม่มีสลิป</div>')+'</section><button class="ghost" id="out">ออกจากระบบ</button>';
++(d.orders.map(o=>`<div class="box">${o.amount} บาท: ${TH[o.status]}${o.memo?' | '+esc(o.memo):''}<br>${o.slip&&o.slip.startsWith('data:')?`<img src="${esc(o.slip)}" width="200">`:`<a href="${safe(o.slip)}" target="_blank" rel="noopener">เปิดซองอั่งเปา</a>`}<br>${['match','review'].includes(o.status)?`<button data-id="${o.id}" data-ok="1">ยืนยัน</button><button class="ghost" data-id="${o.id}">ปฏิเสธ</button>`:''}</div>`).join('')||'<div class="box">ยังไม่มีสลิป</div>')+'</section><button class="ghost" id="out">ออกจากระบบ</button>';
 let step=0;const show=()=>{m.querySelectorAll('[data-t]').forEach(e=>e.hidden=+e.dataset.t!==tab);m.querySelectorAll('[data-tab]').forEach(e=>e.className=+e.dataset.tab===tab?'':'ghost');m.querySelectorAll('[data-s]').forEach(e=>e.hidden=+e.dataset.s!==step);m.querySelectorAll('.steps span').forEach((e,n)=>e.className=n<=step?'on':'')};
 m.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{tab=+e.dataset.tab;show()});m.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{step+=+e.dataset.go;show()});show();
 $('#save').onclick=async()=>{const f=$('#lg').files[0];const v={logo:f?(await img(f,256)).toDataURL('image/jpeg',.8):s.logo};
@@ -52,7 +53,7 @@ const d=await api('pay/'+id),s=d.shop;
 m.innerHTML=`${logo(s)}<h2>${esc(s.name)}: ${d.amount} บาท</h2><p>สถานะ: ${TH[d.status]}</p>`;
 if(d.status!=='waiting')return;
 if(s.bank){m.insertAdjacentHTML('beforeend',`<div id="qr"></div><p>ผู้รับ: ${esc(s.first)} ${esc(s.last)}</p>อัปโหลดสลิป<input id="f" type="file" accept="image/*"><p id="w"></p>`);
- new QRCode($('#qr'),{text:promptpay(s.pp,d.amount),width:220,height:220});
+ new QRCode($('#qr'),{text:d.qr,width:220,height:220});
  $('#f').onchange=async()=>{$('#w').textContent='กำลังอ่านสลิป รอสักครู่';const c=await img($('#f').files[0],1400),px=c.getContext('2d').getImageData(0,0,c.width,c.height);
   const qr=jsQR(px.data,c.width,c.height);if(!qr)return $('#w').textContent='อ่าน QR บนสลิปไม่ได้ ลองรูปที่ชัดกว่านี้';
   const {data}=await Tesseract.recognize(c,'tha+eng');await api('pay/'+id,{qr:qr.data,text:data.text,slip:c.toDataURL('image/jpeg',.6)});pay(id)}}

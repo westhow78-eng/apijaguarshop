@@ -1,28 +1,31 @@
 <!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:type" content="website"><!--og--><title>JAGUAR SHOP</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,700&family=Kanit:wght@300;600&display=swap" rel="stylesheet">
 <style>
-:root{--c:#1e90ff}*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;color:#eaf4ff;font:300 16px/1.6 Kanit,sans-serif;background:radial-gradient(ellipse at 50% -10%,#0d3a7a,#030a18 55%,#000 100%) fixed}
-header{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 4%;background:#030a18d9;backdrop-filter:blur(10px);border-bottom:1px solid #1e90ff66;box-shadow:0 4px 24px #1e90ff33}
-.av{border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 0 22px var(--c)}
-.d3{font:italic 700 clamp(20px,5vw,30px) 'Chakra Petch',sans-serif;color:#fff;text-shadow:1px 1px #8fd0ff,2px 2px var(--c),3px 3px #1266c4,4px 4px #0b4186,5px 5px #072a58,0 8px 24px var(--c)}
-header .d3{margin-right:auto;text-decoration:none}h1.d3{font-size:clamp(44px,13vw,86px);line-height:1.1;margin:12px 0}
-main{max-width:720px;margin:auto;padding:24px 18px 60px;text-align:center}a{color:#7cc4ff}
-button,.btn{font:600 16px Kanit,sans-serif;color:#fff;background:linear-gradient(#45b0ff,var(--c) 50%,#0b55b8);border:1px solid #8fd0ff;border-radius:12px;padding:11px 22px;margin:6px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 5px 0 #06336e,0 8px 22px #1e90ff55}
-button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #06336e}.ghost{background:#0a1a33}
-#dc{display:flex;gap:8px;align-items:center;background:#5865f2;border-color:#99a1ff;box-shadow:0 4px 0 #343c99;padding:8px 14px}
-#gear{opacity:.15;text-decoration:none;font-size:18px}#gear:hover,#gear:focus{opacity:1}
-.box,.zone{background:linear-gradient(160deg,#0d2347cc,#050e20ee);border:1px solid #1e90ff55;border-radius:18px;padding:18px;margin:14px 0;box-shadow:inset 0 1px #ffffff22,0 12px 32px #0009;word-break:break-word;text-align:left}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.grid button{margin:0;padding:22px 10px}
-.tabs{display:flex;gap:6px}.tabs button{flex:1;margin:0;padding:10px 4px;font-size:14px}
-.steps{display:flex;gap:6px}.steps span{flex:1;height:8px;border-radius:8px;background:#14335f}.steps span.on{background:var(--c);box-shadow:0 0 12px var(--c)}
-input,textarea{width:100%;padding:12px;margin:6px 0;background:#020916;border:1px solid #1b4f91;border-radius:12px;color:inherit;font:inherit}input:focus,textarea:focus{outline:2px solid var(--c)}
+:root{--c:#1e90ff;--g:#00e5ff}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:#e8f3ff;font:300 16px/1.65 Kanit,sans-serif;background:#02050d;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 5%,#0a4fb855,transparent),radial-gradient(700px 500px at 90% 30%,#00b7ff33,transparent),radial-gradient(500px 400px at 40% 100%,#1239a855,transparent),linear-gradient(#02050d,#050c1c)}
+header{position:sticky;top:12px;z-index:4;display:flex;align-items:center;gap:12px;margin:12px auto 0;max-width:960px;width:calc(100% - 24px);padding:8px 14px;border-radius:60px;background:#0a1630aa;backdrop-filter:blur(16px);border:1px solid #ffffff1f;box-shadow:0 10px 40px #0008,inset 0 1px #ffffff18}
+.av{border-radius:50%;background:#fff;border:2px solid var(--g);box-shadow:0 0 0 4px #00e5ff22,0 0 26px #00e5ff66}
+.d3{font:italic 700 clamp(20px,5vw,28px) 'Chakra Petch',sans-serif;letter-spacing:.5px;color:#fff;text-shadow:1px 1px #bff3ff,2px 2px var(--g),3px 3px var(--c),4px 4px #0b4aa8,5px 5px #082f6e,0 10px 28px var(--g)}
+header .d3{margin-right:auto;text-decoration:none}h1.d3{font-size:clamp(46px,14vw,92px);line-height:1.05;margin:16px 0}
+main{max-width:860px;margin:auto;padding:26px 16px 70px}a{color:#7fdcff}h2{font-weight:600}
+button,.btn{font:600 15px Kanit,sans-serif;color:#fff;background:linear-gradient(135deg,var(--c),#00b7ff);border:0;border-radius:40px;padding:11px 26px;margin:6px 6px 6px 0;cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center;box-shadow:0 6px 24px #1e90ff66;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px #00b7ffaa}.ghost{background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff2e}
+#dc{background:#5865f2;box-shadow:0 6px 20px #5865f299;padding:8px 16px;margin:0}
+#gear{opacity:.15;text-decoration:none}#gear:hover,#gear:focus{opacity:1}
+.box,.zone{background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1px solid #ffffff1c;border-radius:22px;padding:20px;margin:14px 0;backdrop-filter:blur(8px);box-shadow:0 14px 40px #0006;word-break:break-word}
+.hero{text-align:center;padding:20px 0}.bento{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+.bento .box{margin:0;cursor:pointer;transition:.25s}.bento .box:hover{transform:translateY(-4px);border-color:var(--g)}.bento b{font-size:34px;display:block}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:40px;background:#ffffff0d}.tabs button{flex:1;margin:0;padding:10px 4px;font-size:14px;box-shadow:none}
+.steps{display:flex;gap:6px;margin-bottom:10px}.steps span{flex:1;height:6px;border-radius:6px;background:#ffffff1c}.steps span.on{background:linear-gradient(90deg,var(--c),var(--g));box-shadow:0 0 12px var(--g)}
+input,textarea{width:100%;padding:13px 16px;margin:6px 0;background:#ffffff0d;border:1px solid #ffffff22;border-radius:14px;color:inherit;font:inherit}input:focus,textarea:focus{outline:2px solid var(--g)}
+pre{background:#010409;border:1px solid #ffffff1c;border-radius:14px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;text-align:left}code{color:#8be9ff}
 .sw{display:flex;justify-content:space-between;align-items:center;padding:12px 0;cursor:pointer}
-.sw input{appearance:none;width:62px;height:32px;border-radius:32px;margin:0;padding:0;position:relative;cursor:pointer;background:#26364f;transition:.25s}
-.sw input:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s}
-.sw input:checked{background:var(--c);box-shadow:0 0 16px var(--c)}.sw input:checked:after{left:33px}
-img{max-width:100%}#qr{background:#fff;padding:16px;width:max-content;margin:auto;border-radius:12px}
-i{position:fixed;top:-20px;border-radius:50%;background:#fff;pointer-events:none;box-shadow:0 0 8px #fff;animation:f linear infinite}@keyframes f{to{transform:translateY(110vh)}}
+.sw input{appearance:none;width:62px;height:32px;border-radius:32px;margin:0;padding:0;position:relative;cursor:pointer;background:#ffffff1f;border:0;transition:.25s}
+.sw input:after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.25s}
+.sw input:checked{background:linear-gradient(90deg,var(--c),var(--g));box-shadow:0 0 18px var(--g)}.sw input:checked:after{left:33px}
+img{max-width:100%}#qr{background:#fff;padding:16px;width:max-content;margin:auto;border-radius:18px;box-shadow:0 0 40px #00e5ff55}
+i{position:fixed;top:-20px;border-radius:50%;background:#fff;pointer-events:none;box-shadow:0 0 10px #fff;animation:f linear infinite;z-index:-1}@keyframes f{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){i{display:none}}
 </style>
 <header><img class="av" src="logo.webp" width="52" height="52" alt=""><a class="d3" id="brand" href="#home">JAGUAR SHOP</a><a class="btn" id="dc" target="_blank" rel="noopener" hidden><img src="discord.svg" width="22" height="22" alt="">Discord</a><a href="#dash" aria-label="ร้านของฉัน">🏪</a><a id="gear" href="#admin" aria-label="แอดมิน">⚙</a></header><main id="m"></main>
